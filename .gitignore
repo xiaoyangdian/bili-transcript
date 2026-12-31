@@ -14,3 +14,6 @@ wheels/
 temp/
 .history/
 .DS_Store
+
+# 下载的原始视频素材（不入库，本地保留）
+*.mp4
