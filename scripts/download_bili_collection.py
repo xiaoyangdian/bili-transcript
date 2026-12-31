@@ -56,7 +56,9 @@ def collect_episodes(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
     ]
 
 
-def download_one(index: int, total: int, episode: dict[str, Any], out_dir: Path) -> None:
+def download_one(
+    index: int, total: int, episode: dict[str, Any], out_dir: Path, cookies: str | None = None
+) -> None:
     bvid = str(episode["bvid"])
     name = sanitize_filename(str(episode.get("title") or bvid))[:80]
     target = out_dir / f"{index:02d} - {name}.mp4"
@@ -79,6 +81,8 @@ def download_one(index: int, total: int, episode: dict[str, Any], out_dir: Path)
         "fragment_retries": 5,
         "concurrent_fragment_downloads": 4,
     }
+    if cookies:
+        options["cookiefile"] = cookies
     try:
         with YoutubeDL(options) as ydl:
             ydl.download([f"https://www.bilibili.com/video/{bvid}/"])
@@ -98,6 +102,7 @@ def main() -> None:
     parser.add_argument("episodes", nargs="*", help="只下载指定集数序号，如 1 3 8")
     parser.add_argument("--list", action="store_true", help="只列出合集清单，不下载")
     parser.add_argument("-o", "--output", default=None, help="输出目录（默认 temp/<合集名>）")
+    parser.add_argument("--cookies", default=None, help="Netscape 格式 cookies.txt，用于 720P/1080P 等登录画质")
     args = parser.parse_args()
 
     match = _BV_RE.search(args.video)
@@ -123,7 +128,7 @@ def main() -> None:
     for index, episode in enumerate(episodes, start=1):
         if wanted and str(index) not in wanted:
             continue
-        download_one(index, len(episodes), episode, out_dir)
+        download_one(index, len(episodes), episode, out_dir, args.cookies)
 
 
 if __name__ == "__main__":
