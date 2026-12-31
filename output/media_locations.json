@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-31 20:07:38",
+  "entries": [
+    {
+      "filename": "是花都会开，没开是因为有人介入_7706852030731668736.mp4",
+      "title": "是花都会开，没开是因为有人介入",
+      "bvid": null,
+      "size_bytes": 17451832,
+      "sha256": "85a9de5dfd936e68d0ca30ba25c895ec2b1a899ac94f05536be7233541e3cf23",
+      "extracted_at": "2026-11-12 11:56:30",
+      "extracted_machine": "XY-HUAWEI",
+      "current": {
+        "machine": "XY-HUAWEI",
+        "location": "E:\\bili-transcript-media\\是花都会开，没开是因为有人介入_7706852030731668736.mp4",
+        "storage": "E盘",
+        "updated_at": "2026-12-31 20:07:38"
+      },
+      "history": [
+        {
+          "at": "2026-12-31 20:07:38",
+          "action": "extracted",
+          "machine": "XY-HUAWEI",
+          "from": null,
+          "to": "D:\\d\\file\\bili-transcript\\output\\是花都会开，没开是因为有人介入_7706852030731668736.mp4",
+          "note": "发现本地 output 视频，补登记"
+        },
+        {
+          "at": "2026-12-31 20:07:38",
+          "action": "moved_to_e",
+          "machine": "XY-HUAWEI",
+          "from": "D:\\d\\file\\bili-transcript\\output\\是花都会开，没开是因为有人介入_7706852030731668736.mp4",
+          "to": "E:\\bili-transcript-media\\是花都会开，没开是因为有人介入_7706852030731668736.mp4",
+          "note": "每日提交迁移到E盘"
+        }
+      ]
+    }
+  ]
+}
