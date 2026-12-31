@@ -92,6 +92,12 @@ def download_one(
 
     if target.is_file():
         print(f"  完成 {target.stat().st_size / 1048576:.1f} MB", flush=True)
+        try:
+            from media_store import register_media
+
+            register_media(target, title=name, bvid=bvid, note="合集脚本下载完成，记录本地路径")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  提示：媒体位置台账写入失败：{type(exc).__name__} {exc}", flush=True)
     else:
         print(f"  产物：{[p.name for p in out_dir.glob(f'{index:02d} - {name}.*')]}", flush=True)
 

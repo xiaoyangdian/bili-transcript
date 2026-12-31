@@ -72,3 +72,12 @@ B 站视频和音频是分开的流，只下 `best` 会得到无声音或无声�
 - 第 8 集下载成功：`08 - 2021年QQ堂新年精彩集锦（v的祖先来也——技猫篇）.mp4`，**147.7 MB**，10.73 分钟，h264 600x536 + aac。
 - 按此码率估算全量约 **2.7 GB**，D 盘剩余 59.3 GB，空间充足。
 - **进度：只下了第 8 集，其余 13 集留待下次**。重跑不带参数的命令会自动跳过已完成的第 8 集，继续补完。
+
+## MP4 存放位置与跨机迁移
+
+- MP4 不入库，但 `output/media_locations.json` / `output/media_locations.md` 随仓库提交，实时记录每个视频的当前机器和绝对路径。
+- `download_bili_collection.py` 下载完成后会自动把本地路径写入位置台账；其他脚本或手工提取的 MP4 用 `media_store.py register <路径>` 补登记。
+- **华为每日提交前**：运行 `.venv\Scripts\python.exe scripts/media_store.py move-to-e`，会把登记的本地 MP4 移到 `E:\bili-transcript-media\`，台账更新为“已放到 E 盘”，并在历史里追加迁移记录。
+- **回台式后**：把 E 盘文件移到台式自己的目录后，运行 `.venv\Scripts\python.exe scripts/media_store.py adopt "<台式路径>\xxx.mp4" --note "从E盘移到台式"`，台账改为台式机器与路径，同时保留“E 盘 → 台式”的历史。
+- 查看当前位置：`.venv\Scripts\python.exe scripts/media_store.py status`。
+

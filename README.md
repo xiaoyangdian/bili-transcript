@@ -87,6 +87,23 @@ uv run bili-transcript "https://www.bilibili.com/video/BV1UyDzBpEeo/" --force-wh
 
 合集结构、画质与 cookie、ffmpeg 合并以及本机环境踩坑见 `docs/bilibili-download.md`。
 
+## 提取的 MP4 存放与位置台账
+
+- 项目只入库转写稿，MP4 不入库；台账文件 `output/media_locations.json` 和 `output/media_locations.md` 随项目提交，记录每个视频当前在哪台机器、哪个路径。
+- 下载完成后脚本会自动登记本地路径；也可手动登记：
+  ```bash
+  .venv\Scripts\python.exe scripts/media_store.py register "output\xxx.mp4"
+  ```
+- 华为每日提交前执行，把登记的本地 MP4 移到 `E:\bili-transcript-media\` 并记为 E 盘：
+  ```bash
+  .venv\Scripts\python.exe scripts/media_store.py move-to-e
+  ```
+- 回到台式后，把文件从 E 盘移到台式目录，再执行 `adopt` 更新为台式当前位置（历史保留 E 盘迁入记录）：
+  ```bash
+  .venv\Scripts\python.exe scripts/media_store.py adopt "D:\某处\xxx.mp4" --note "从E盘移到台式"
+  ```
+- 查看全部视频当前位置：`.venv\Scripts\python.exe scripts/media_store.py status`
+
 ## AI Skill
 
 本项目附带一个 AI agent skill（`.skills/fetching-bilibili-transcripts/`），可自动识别用户意图并调用本工具获取 B 站视频文字稿。将 skill 目录复制到 `~/.agents/skills/` 即可启用。
